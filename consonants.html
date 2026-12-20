@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer Consonant Chart</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1b2238">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khmer">
+<style>
+/* VOICE: calm study sheet, large and legible
+   IDEA: companion wall chart to the vowel chart, consonants paired by series
+   PICTURE: the chart itself, big Khmer letters in white-ruled tiles
+   COLOUR and TYPE: white paper, navy ink; 1st series blue, 2nd series orange (Sunset); Kantumruy Pro
+   LAYOUT: short title, legend, then the full-width table; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141c);--ink:light-dark(#1b2238,#e8eaf2);--mute:light-dark(#5b6378,#a3aac0);--rule:light-dark(#dfe2ea,#2c3142);--s1:light-dark(#2b4fb0,#9fb6f2);--s1bg:light-dark(#dae2f6,#1b2650);--s2:light-dark(#b8560f,#ffb27a);--s2bg:light-dark(#ffebde,#3a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;overflow-x:clip}
+.km{font-family:"Noto Sans Khmer","Kantumruy Pro","Khmer OS",sans-serif;line-height:1.6}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.home{display:inline-block;margin-bottom:14px;font-size:15px;font-weight:600;color:var(--s1);text-decoration:none;min-height:44px;line-height:44px}</style>
+</head>
+<body>
+
+<style>
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.intro{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<section class="band">
+  <a class="home" href="./">← Khmer study</a>
+  <h1>Khmer consonant chart</h1>
+  <p class="intro">Every consonant belongs to the first series (said with "aw") or the second series (said with "o"). The series decides which sound a vowel makes after it. Most consonants come in pairs: same consonant sound, different series.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--s1)"></i>First series (primary)</span>
+    <span><i class="dot" style="background:var(--s2)"></i>Second series (secondary)</span>
+    <span><i class="dot" style="background:var(--bg);border:1px solid var(--mute)"></i>White cells = no partner in that series</span>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{width:16.66%;font-size:14px;font-weight:600;text-align:center;padding:10px 12px;border:2px solid var(--bg);position:sticky;top:0;background:var(--bg)}
+td{padding:12px;border:2px solid var(--bg);vertical-align:middle;text-align:center}
+td.c{font-size:52px;white-space:nowrap}
+th.c1,td.a1{background:var(--s1bg)}
+th.c2,td.a2{background:var(--s2bg)}
+td.a1 b{color:var(--s1)}td.a2 b{color:var(--s2)}
+td.c.a1{color:var(--s1)}td.c.a2{color:var(--s2)}
+td.e{background:var(--bg);border-bottom:1px solid var(--rule)}
+.snd b{font-size:24px}
+.w .km{font-size:30px;display:block;line-height:1.35}
+.w small{display:block;font-size:15px;color:var(--mute)}
+.w small i{font-style:normal;color:var(--ink);font-weight:600}
+.rare{color:var(--mute);font-size:15px}
+@media(max-width:600px){table{font-size:14px;table-layout:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:6px 8px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;color:var(--mute)}.stack td:empty{display:none}td.c{font-size:52px}}
+</style>
+<section class="band" style="padding-top:0">
+  <table class="stack">
+    <thead><tr>
+      <th class="c1">1st series consonant</th>
+      <th class="c1">1st series sound</th>
+      <th class="c1">1st series word</th>
+      <th class="c2">2nd series consonant</th>
+      <th class="c2">2nd series sound</th>
+      <th class="c2">2nd series word</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<style>
+footer{color:var(--mute);font-size:15px}
+footer p{max-width:72ch;margin:0 0 8px}
+</style>
+<footer class="band" style="padding-top:0">
+  <p>Two marks can switch a consonant's series: ◌៉ (musekatoan) moves some second-series consonants to first series, as in ម៉ែ, and ◌៊ (treisap) moves some first-series consonants to second series, as in ស៊ី.</p>
+  <p>Sounds are approximate. Unaspirated consonants (ក, ច, ត, ប) have no puff of air; aspirated ones (ខ, ឆ, ថ, ផ) do.</p>
+</footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+// [1st consonant, sound, word, roman, meaning] , [2nd consonant, sound, word, roman, meaning]; null = no partner; word null = rare
+const R=[
+ [["ក","kaw","កូន","koun","child"],["គ","ko","គោ","ko","cow"]],
+ [["ខ","khaw","ខែ","khae","month"],["ឃ","kho","ឃ្មុំ","khmum","bee"]],
+ [null,["ង","ngo","ងូតទឹក","ngout teuk","to bathe"]],
+ [["ច","chaw","ចេក","chek","banana"],["ជ","cho","ជើង","cheung","foot"]],
+ [["ឆ","chhaw","ឆ្កែ","chhkae","dog"],["ឈ","chho","ឈើ","chheu","wood"]],
+ [null,["ញ","nyo","ញញឹម","nhonhim","to smile"]],
+ [["ដ","daw","ដៃ","dai","hand"],["ឌ","do",null]],
+ [["ឋ","thaw",null],["ឍ","tho",null]],
+ [["ណ","naw","ណា","naa","which"],["ន","no","នំ","num","cake, snack"]],
+ [["ត","taw","តា","taa","grandfather"],["ទ","to","ទឹក","teuk","water"]],
+ [["ថ","thaw","ថ្ងៃ","thngai","day"],["ធ","tho","ធំ","thom","big"]],
+ [["ប","baw","បាយ","baay","cooked rice"],["ព","po","ពីរ","pii","two"]],
+ [["ផ","phaw","ផ្ទះ","pteah","house"],["ភ","pho","ភ្នំ","phnom","mountain"]],
+ [null,["ម","mo","មួយ","muoy","one"]],
+ [null,["យ","yo","យំ","yum","to cry"]],
+ [null,["រ","ro","រៀន","rien","to study"]],
+ [["ឡ","law","ឡាន","laan","car"],["ល","lo","លោក","lok","sir"]],
+ [null,["វ","vo","វត្ត","voat","temple"]],
+ [["ស","saw","ស្រី","srey","female"],null],
+ [["ហ","haw","ហើយ","haeuy","and, already"],null],
+ [["អ","aw","អរគុណ","aw kun","thank you"],null]
+];
+const half=(x,s)=>{
+ if(!x)return `<td class="e"></td><td class="e"></td><td class="e"></td>`;
+ const [c,snd,w,r,m]=x;
+ const word=w?`<span class="km">${w}</span><small><i>${r}</i> · ${m}</small>`:`<span class="rare">Rare; mostly in borrowed words</span>`;
+ return `<td class="c km a${s}">${c}</td><td class="snd a${s}"><b>${snd}</b></td><td class="w a${s}">${word}</td>`;
+};
+document.getElementById('rows').innerHTML=R.map(([a,b])=>`<tr>${half(a,1)}${half(b,2)}</tr>`).join('');
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

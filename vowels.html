@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer Vowel Chart</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1b2238">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khmer">
+<style>
+/* VOICE: calm study sheet, large and legible
+   IDEA: a printed classroom wall chart for Khmer vowels
+   PICTURE: the chart itself, big Khmer glyphs in a ruled table
+   COLOUR and TYPE: white paper, ink navy; 1st series indigo, 2nd series saffron; Kantumruy Pro
+   LAYOUT: short title, legend, then the full-width table; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141c);--ink:light-dark(#1b2238,#e8eaf2);--mute:light-dark(#5b6378,#a3aac0);--rule:light-dark(#dfe2ea,#2c3142);--s1:light-dark(#2b4fb0,#9fb6f2);--s1bg:light-dark(#dae2f6,#1b2650);--s2:light-dark(#b8560f,#ffb27a);--s2bg:light-dark(#ffebde,#3a2414);--same:light-dark(#eceef3,#232838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;overflow-x:clip}
+.km{font-family:"Noto Sans Khmer","Kantumruy Pro","Khmer OS",sans-serif;line-height:1.6}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.home{display:inline-block;margin-bottom:14px;font-size:15px;font-weight:600;color:var(--s1);text-decoration:none;min-height:44px;line-height:44px}</style>
+</head>
+<body>
+
+<style>
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.intro{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<section class="band">
+  <a class="home" href="./">← Khmer study</a>
+  <h1>Khmer vowel chart</h1>
+  <p class="intro">Each vowel symbol has two sounds. It takes its first-series sound after a first-series consonant (like ក ស ត) and its second-series sound after a second-series consonant (like គ ន ទ). Same symbols, two sounds.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--s1)"></i>First series (primary)</span>
+    <span><i class="dot" style="background:var(--s2)"></i>Second series (secondary)</span>
+    <span><i class="dot" style="background:var(--bg);border:1px solid var(--mute)"></i>White rows = sounds the same in both series</span>
+  </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{width:20%}
+th{font-size:14px;font-weight:600;text-align:center;padding:10px 12px;border:2px solid var(--bg);position:sticky;top:0;background:var(--bg)}
+td{padding:12px;border:2px solid var(--bg);vertical-align:middle;text-align:center}
+td.v{font-size:52px;text-align:center;white-space:nowrap}
+th.c1,td.c1,td.w1{background:var(--s1bg)}
+th.c2,td.c2,td.w2{background:var(--s2bg)}
+td.c1 b{color:var(--s1)}td.c2 b{color:var(--s2)}
+.snd b{font-size:24px}
+.w .km{font-size:30px;display:block;line-height:1.35}
+.cyc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px}
+.slot{flex-basis:100%;order:-1}
+.slot{text-align:center}.slot .wi{display:none}.slot .wi.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ar{flex:none;width:32px;height:44px;border:0;background:none;color:inherit;font:600 26px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;opacity:.7}
+.ar:hover{opacity:1}.ar:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ct{text-align:center;font-size:13px;color:var(--mute);margin-top:4px}
+.w small{display:block;font-size:15px;color:var(--mute)}
+.w small i{font-style:normal;color:var(--ink);font-weight:600}
+tr.same td{background:var(--bg);border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;margin-inline-start:6px;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--same);color:var(--mute);vertical-align:middle}
+.rare{color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute);display:block;margin-top:2px}
+@media(max-width:600px){table{font-size:14px;table-layout:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:6px 8px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;color:var(--mute)}.stack td:empty{display:none}td.v{width:auto;font-size:56px;text-align:start}}
+</style>
+<section class="band" style="padding-top:0">
+  <table class="stack">
+    <thead><tr>
+      <th style="background:var(--ink);color:var(--bg)">Vowel</th>
+      <th class="c1">1st series sound</th>
+      <th class="c1">1st series word</th>
+      <th class="c2">2nd series sound</th>
+      <th class="c2">2nd series word</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+
+<style>
+footer{color:var(--mute);font-size:15px}
+footer p{max-width:72ch;margin:0 0 8px}
+</style>
+<footer class="band" style="padding-top:0">
+  <p>Sounds are written as English approximations. Several Khmer vowels have no exact English match, especially the spread-lip "eu", so use the textbook audio to lock them in. An apostrophe (') means the vowel ends with a short breathy "h". ុំ and ំ sound identical in the second series ("um"). Rarer vowel combinations (ិះ, ឹះ, ែះ) are left out.</p>
+</footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const R=[
+ ["ា","ah|long, like \"father\"","ការ","kaa","work","ee-uh|like \"idea\"","មាន","mean","to have"],
+ ["ិ","eh|short, like \"bet\". Before a final ត, ក, ប, ច it sounds like ◌ឹ \"uh\" instead","សិស្ស","seh","student","ih|short, like \"bit\". Before a final ត, ក, ប, ច it sounds like ◌ឹ instead","ទិញ","tinh","to buy"],
+ ["ី","ay|like \"day\"","ស្រី","srey","female","ee|long, like \"see\"","ពីរ","pii","two"],
+ ["ឹ","uh|short, like \"but\"","ដឹង","deung","to know","eu|short \"oo\" of \"book\" with lips spread, not rounded","ទឹក","teuk","water"],
+ ["ឺ","uhh|long, like \"but\" held out (the ◌ឹ sound, but longer)",null,"","","eu|long version of the spread-lip \"eu\"","លឺ","leu","to hear",null],
+ ["ុ","o|short, like \"go\" cut off","សុខ","sok","well, peace","u|short, like \"book\"","មុខ","muk","face"],
+ ["ូ","oh-oo|like \"go\" with an \"oo\" ending","ខូច","khouch","broken","oo|long, like \"food\"","គ្រូ","kruu","teacher"],
+ ["ួ","oo-uh|like \"doer\"","សួរ","suor","to ask","oo-uh|like \"doer\"","មួយ","muoy","one",null,1],
+ ["ើ","ah-uh|glides from \"ah\" to \"uh\"","ដើរ","daeu","to walk","uh|long, like \"bird\" without the r","ឈើ","chheu","wood"],
+ ["ឿ","eu-uh|spread-lip \"eu\" then \"uh\"",null,"","","eu-uh|spread-lip \"eu\" then \"uh\"","លឿង","lueang","yellow",null,1],
+ ["ៀ","ee-uh|like \"idea\"","សៀវភៅ","siev phov","book","ee-uh|like \"idea\"","រៀន","rien","to study",null,1],
+ ["េ","ay|like \"say\" with no glide","ចេក","chek","banana","ay|like \"say\" with no glide","ទេ","te","no",null,1],
+ ["ែ","ah-eh|glides from \"ah\" to \"eh\"","ខែ","khae","month","eh|long, like \"bed\" held out","គ្រែ","kre","bed"],
+ ["ៃ","ai|like \"eye\"","ដៃ","dai","hand","uh-ee|short \"uh\" gliding to \"ee\"","ព្រៃ","prey","forest"],
+ ["ោ","ah-o|like \"how\" ending on \"o\"","ខោ","khao","pants","oh|long, like \"go\" with no glide","គោ","ko","cow"],
+ ["ៅ","ow|like \"now\"","ចៅ","chau","grandchild","eu-oo|spread-lip \"eu\" gliding to \"oo\"","នៅ","nov","to stay"],
+ ["ុំ","ohm|like \"home\", short","សុំ","som","to ask for","oom|like \"room\", short","ទុំ","tum","ripe"],
+ ["ំ","om|like \"Tom\"","ខំ","kham","to try hard","oom|like \"room\", short","ធំ","thom","big"],
+ ["ាំ","ahm|like \"mom\" with \"ah\"","ឆ្នាំ","chnam","year","oo-uhm|\"oo-uh\" then \"m\"","រាំ","roam","to dance"],
+ ["ះ","ah'|short \"ah\" with a breath","ខ្លះ","khlah","some","eh-uh'|short \"eh-uh\" with a breath","ព្រះ","preah","holy, God"],
+ ["ុះ","oh'|short \"oh\" with a breath","ចុះ","choh","to go down","u'|short \"oo\" with a breath","ផ្ទុះ","ptuh","to explode"],
+ ["េះ","eh'|short \"eh\" with a breath","ចេះ","cheh","to know how","eh'|short \"eh\" with a breath","នេះ","neh","this",null,1],
+ ["ោះ","ah-o'|short \"ah-o\" with a breath","កោះ","kaoh","island","oo-uh'|short \"oo-uh\" with a breath","ឈ្លោះ","chhluah","to argue"]
+];
+const E={
+"ា":["តា|taa|grandfather;ខ្លា|khlaa|tiger","ទា|tea|duck;នាង|neang|she, young woman"],
+"ិ":["ចិន|chen|Chinese;ក្លិន|klen|smell","និង|ning|and;និយាយ|niyeay|to speak"],
+"ី":["ថ្មី|thmey|new;ដី|dei|land, earth","ពី|pii|from;មី|mii|noodles"],
+"ឹ":["ផឹក|pheuk|to drink;ខឹង|kheung|angry","មឹក|meuk|squid;នឹក|neuk|to miss someone"],
+"ឺ":["","ឈឺ|chheu|sick, to hurt;យឺត|yeut|slow"],
+"ុ":["ក្រុង|krong|city;ក្រុម|krom|group, team","ទុក|tuk|to keep;ពុក|puk|dad"],
+"ូ":["កូន|koun|child;សូម|soum|please","ភូមិ|phuum|village;ទូក|tuuk|boat"],
+"ួ":["សួស្តី|suosdei|hello;ខ្លួន|khluon|oneself","ជួយ|chuoy|to help;ជួប|chuop|to meet"],
+"ើ":["ហើយ|haeuy|and, already;កើត|kaeut|to be born","ជើង|cheung|foot;មើល|meul|to look"],
+"ឿ":["","ជឿ|chuea|to believe;រឿង|rueang|story"],
+"ៀ":["ខៀវ|khiev|blue;ចៀន|chien|to fry","ទៀត|tiet|more, again;រៀបការ|riep kaa|to get married"],
+"េ":["ដេក|dek|to sleep;ចេញ|chenh|to go out","លេង|leng|to play;ពេល|pel|time"],
+"ែ":["កែ|kae|to fix;ស្បែក|sbaek|skin","លែង|leng|no longer;មែន|men|true, really"],
+"ៃ":["ថ្ងៃ|thngai|day;ចៃ|chai|louse","នៃ|ney|of"],
+"ោ":["ចោរ|chao|thief;តោ|tao|lion","លោក|lok|sir;ពោត|pot|corn"],
+"ៅ":["ក្ដៅ|kdau|hot;ក្រៅ|krau|outside","ទៅ|tov|to go;ពៅ|pov|youngest child"],
+"ុំ":["កុំ|kom|don't;ខ្ញុំ|khnhom|I","រុំ|rum|to wrap up;ជុំ|chum|around"],
+"ំ":["ចំ|cham|exactly;ដំរី|damrei|elephant","យំ|yum|to cry;ភ្នំ|phnom|mountain"],
+"ាំ":["ចាំ|cham|to remember, to wait;ថ្នាំ|thnam|medicine","នាំ|noam|to bring"],
+"ះ":["ប៉ះ|pah|to touch;ស្រះ|srah|pond","ទះ|teah|to slap;ឈ្នះ|chneah|to win"],
+"ុះ":["ដុះ|doh|to grow, sprout","ពុះ|puh|to split;រុះ|ruh|to take apart"],
+"េះ":["សេះ|seh|horse;ប្រេះ|breh|cracked","ទេះ|teh|cart"],
+"ោះ":["ដោះ|daoh|to untie, solve;បោះ|baoh|to throw","ពោះ|puoh|belly;នោះ|nuh|that"]
+};
+const one=(k,r,m)=>`<div class="wi"><span class="km">${k}</span><small><i>${r}</i> · ${m}</small></div>`;
+const word=(k,r,m,n,ex)=>{if(!k)return `<span class="rare">Rare in first series</span>`;const L=[[k,r,m]];const items=L.map((w,i)=>`<div class="wi${i?'':' on'}">${one(...w).replace(/^<div class="wi">|<\/div>$/g,'')}</div>`).join('');const nav=L.length>1;return `<div class="cyc" data-i="0">${nav?'<button class="ar pv" aria-label="Previous word">‹</button>':''}<div class="slot">${items}${n?`<span class="note">${n}</span>`:''}</div>${nav?'<button class="ar nx" aria-label="Next word">›</button>':''}</div>`};
+const snd=s=>`<b>${s.split('|')[0]}</b>`;
+document.getElementById('rows').innerHTML=R.map(x=>`<tr${x[10]?' class="same"':''}>
+<td class="v km">◌${x[0]}</td>
+<td class="c1 snd">${snd(x[1])}</td>
+<td class="w w1">${word(x[2],x[3],x[4],null,E[x[0]][0])}</td>
+<td class="c2 snd">${snd(x[5])}</td>
+<td class="w w2">${word(x[6],x[7],x[8],x[9],E[x[0]][1])}</td>
+</tr>`).join('');
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('.ar');if(!b)return;const c=b.closest('.cyc'),w=c.querySelectorAll('.wi'),n=w.length;let i=+c.dataset.i;w[i].classList.remove('on');i=(i+(b.classList.contains('nx')?1:n-1))%n;c.dataset.i=i;w[i].classList.add('on')});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
