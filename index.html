@@ -34,7 +34,7 @@ h1 .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:600}
 <body>
 <main class="band">
   <h1>Khmer study <span class="km">ខ្មែរ</span></h1>
-  <p class="sub">Charts and flashcards from the Muk Khmae textbook.</p>
+  <p class="sub">Charts and flashcards.</p>
   <nav class="tiles">
     <a href="flashcards.html"><span class="g">ក·ក</span><div><b>Flashcards</b><span>Basics, sections, consonants, and vowels</span></div></a>
     <a href="vowels.html"><span class="g">◌ា</span><div><b>Vowel chart</b><span>1st and 2nd series sounds with examples</span></div></a>
@@ -44,7 +44,10 @@ h1 .km{font-family:"Noto Sans Khmer",sans-serif;font-weight:600}
 </main>
 <script>
 {const s=document.getElementById("status");
- if("serviceWorker" in navigator){navigator.serviceWorker.ready.then(()=>{s.textContent="Saved for offline use."}).catch(()=>{})}}
+ if(location.protocol==="file:")s.textContent="Opened as a file, so it can't be saved for offline use. Open the github.io link instead.";
+ else if(!("serviceWorker" in navigator))s.textContent="This browser can't save the site for offline use.";
+ else{s.textContent="Saving for offline use…";navigator.serviceWorker.ready.then(()=>{s.textContent="Saved for offline use."}).catch(()=>{});
+  setTimeout(()=>{if(!/Saved/.test(s.textContent))s.textContent="Not saved yet. Reload this page once."},10000)}}
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
