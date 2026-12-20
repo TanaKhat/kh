@@ -1,6 +1,6 @@
 // Saves every page and font on first visit so the site works with no connection.
 // Bump VERSION after changing any file so phones pick up the new copy.
-const VERSION = "khmer-v2";
+const VERSION = "khmer-v3";
 const FILES = [
   "./", "index.html", "flashcards.html", "vowels.html", "consonants.html",
   "fonts.css", "manifest.webmanifest",
