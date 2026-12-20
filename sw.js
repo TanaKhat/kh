@@ -1,6 +1,6 @@
 // Saves every page and font on first visit so the site works with no connection.
 // Bump VERSION after changing any file so phones pick up the new copy.
-const VERSION = "khmer-v1";
+const VERSION = "khmer-v2";
 const FILES = [
   "./", "index.html", "flashcards.html", "vowels.html", "consonants.html",
   "fonts.css", "manifest.webmanifest",
@@ -11,7 +11,8 @@ const FILES = [
   "fonts/noto-sans-khmer-latin-400-normal.woff2", "fonts/noto-sans-khmer-latin-600-normal.woff2"
 ];
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // Save each file on its own, so one missing file doesn't stop the rest.
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));

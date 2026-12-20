@@ -1,6 +1,6 @@
 # Khmer study
 
-Flashcards, a vowel chart, and a consonant chart for the Muk Khmae textbook.
+Flashcards, a vowel chart, and a consonant chart.
 Works offline after the first visit.
 
 To update a page: replace the file, then change `VERSION` in `sw.js`
